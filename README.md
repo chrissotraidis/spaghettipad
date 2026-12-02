@@ -271,8 +271,7 @@ with your device, its OS version and the steps that led to it.
 
 ## License
 
-This is a source-available integration repository, not a single, uniformly
-licensed open-source distribution. Each upstream component retains its own
+SpaghettiPad's own code is released under the [MIT License](LICENSE). Each upstream component retains its own
 license and copyright. The pinned SpaghettiKart revision has no top-level
 license. In [issue #731](https://github.com/HarbourMasters/SpaghettiKart/issues/731),
 its maintainer pointed to the mk64 decomp's documented CC0-consent effort and to
