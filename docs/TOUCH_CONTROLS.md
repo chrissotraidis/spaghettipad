@@ -4,6 +4,41 @@ The customizable touch controller is SpaghettiPad's default on iPhone and
 iPad. The original fixed overlay remains available through **Settings >
 Controls > Legacy Touch Controls**.
 
+## Layout and mapping
+
+The current controller is arranged for landscape play:
+
+- **Left:** L and Z above the full-analog control stick.
+- **Right:** Z and R above A and B, plus Start and the four C buttons.
+- **Menu:** the persistent `•••` button opens settings and stays reachable
+  when gameplay controls are hidden.
+- **Layout editor:** use **Settings → Controls → Customize Touch Layout** to
+  move controls, resize them from 70% to 150%, or hide unused buttons.
+- **Touch toggle:** use **Settings → Controls → Touch Controls** to hide or
+  restore the gameplay overlay.
+- **Legacy toggle:** use **Settings → Controls → Legacy Touch Controls** to
+  restore the original fixed layout without customization or A hold assist.
+- **Tilt:** opt-in steering, sensitivity, and recenter controls are under
+  **Settings → Controls**.
+
+Touch is not painted over the whole display. Empty space still belongs to the
+game, and Start is deliberately separated from the action controls. The touch
+D-pad is intentionally omitted because Mario Kart 64's normal racing controls
+do not use it. Opening the menu releases held input and hides the gameplay
+controls. Closing it restores them only when Touch Controls is enabled.
+
+| Touch control | Mario Kart 64 action |
+|---|---|
+| Analog stick | Steer and navigate |
+| A | Accelerate / confirm; race-only hold assist |
+| B | Brake, reverse / cancel |
+| Z | Use or hold an item |
+| R | Hop, drift, and powerslide |
+| L | Cycle the race display |
+| Start | Pause / start |
+| C buttons | Camera and display controls used by the game |
+| `•••` | Open or close the SpaghettiKart menu |
+
 ## Floating steering stick
 
 During normal play, the steering stick is invisible until touched. Touch down

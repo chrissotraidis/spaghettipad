@@ -4,6 +4,41 @@ The Mods page is under **••• → Enhancements → Mods**. Packs stay
 in the app's Documents/mods folder; they are not included in the IPA or source.
 Selections take effect on the next launch. The existing HD selection is preserved.
 
+## Install and enable packs
+
+SpaghettiPad supports compatible SpaghettiKart `.o2r`, ZIP and unpacked mods.
+No third-party mod assets are bundled, downloaded or relicensed by the app.
+
+1. Obtain a compatible pack from its author (for example,
+   [MK64 Reloaded](https://evilgames.eu/texture-packs/mk64-reloaded.htm) or
+   [Ocarina NPC Racers](https://gamebanana.com/mods/701263)). Extract an outer
+   download ZIP if the actual `.o2r` is inside it.
+2. Copy the pack into **Files → On My iPad/iPhone → SpaghettiPad → mods**.
+3. Open **••• → Enhancements → Mods** and tap **Check for New Packs**.
+4. Enable the packs you want. A blocked switch explains which overlapping
+   pack to turn off first. New packs start off, and the existing HD choice
+   carries over.
+5. Tap **Apply Changes and Close**, confirm, then reopen from the Home Screen.
+   Current race progress is lost when closing. Saved game data is preserved.
+
+Switches save immediately. Cancelling the close dialog leaves the current
+race running but retains selections for the next launch. The page distinguishes
+what is active now from what will change after relaunch. Keep filenames stable
+because selections are stored per filename. Replacing an archive requires a
+relaunch even if its switch did not change.
+
+HD textures load before character replacements. Two character packs replacing
+the same racer cannot coexist, even when they replace different animation frames.
+Other overlapping resources are exclusive. Packs requiring another optional mod,
+invalid manifests, and older character paths are rejected with an explanation.
+This checks resource conflicts, not every possible visual or gameplay incompatibility.
+
+The owner accepted the build 6 selector on an iPhone 14. MK64 Reloaded HD has
+been imported and rendered on a physical iPad. Start with HD. 4K remains a
+performance experiment pending its own hardware evidence.
+
+## Candidates
+
 | Pack / author source | Replaces | Combination rule |
 |---|---|---|
 | [Ocarina NPC Racers — RoboRich](https://gamebanana.com/mods/701263) | All eight racers | Exclusive with other racer packs; can layer over HD |
