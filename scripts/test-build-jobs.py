@@ -88,6 +88,12 @@ elif name in ('clone-sources.sh', 'clone-oracle-sources.sh'):
     if failure == 'clone':
         sys.exit(70)
     write('sources/' + ('oracle' if name == 'clone-oracle-sources.sh' else 'spaghettikart') + '/.git', '')
+elif name == 'build-port-archive.py':
+    if failure == 'port-archive':
+        sys.exit(75)
+    target = Path(args[1])
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text('synthetic fixture\n')
 elif name == 'configure-ios.sh':
     if failure == 'configure':
         sys.exit(71)
@@ -121,6 +127,7 @@ class BuildJobsTest(unittest.TestCase):
             for name in ('cmake', 'git', 'curl', 'shasum', 'ninja'):
                 (bin_dir / name).symlink_to(command)
             for name in ('clone-sources.sh', 'clone-oracle-sources.sh',
+                         'build-port-archive.py',
                          'configure-ios.sh', 'audit-ios-app.sh'):
                 (scripts / name).symlink_to(command)
             if not fresh:
@@ -234,23 +241,23 @@ class BuildJobsTest(unittest.TestCase):
                         self.assertEqual(audits[0][2:], ['1', None] if team else [None, '1'])
                         self.assertFalse(sentinel)
 
-    def test_fresh_oracle_is_required(self):
+    def test_fresh_port_archive_is_required(self):
         for mode in ('--device', '--simulator'):
             with self.subTest(mode=mode):
                 result, commands, _ = self.run_entrypoint(
                     'build-ios.sh', {'CMAKE_BUILD_PARALLEL_LEVEL': '2'}, mode, fresh=True)
                 self.assertEqual(result.returncode, 73, result.stderr)
                 self.assertEqual(commands[0][0], 'clone-sources.sh')
-                self.assertIn('clone-oracle-sources.sh', [c[0] for c in commands])
+                self.assertEqual(commands[1][0], 'build-port-archive.py')
+                self.assertNotIn('clone-oracle-sources.sh', [c[0] for c in commands])
+                self.assertEqual(commands[2][0], 'configure-ios.sh')
                 self.assert_jobs(commands, '2')
-                self.assertEqual(self.builds(commands)[0][self.builds(commands)[0].index('--target') + 1], 'GenerateO2R')
-                self.assertNotIn('configure-ios.sh', [c[0] for c in commands])
+                self.assertEqual(self.builds(commands)[0][self.builds(commands)[0].index('--target') + 1], 'Spaghettify')
 
-    def test_fresh_oracle_then_ios_counts(self):
-        cases = [({}, ['4', '4', '4']),
-                 ({'CMAKE_BUILD_PARALLEL_LEVEL': '2'}, ['2', '2', '2']),
-                 ({'CMAKE_BUILD_PARALLEL_LEVEL': '2', 'IOS_BUILD_JOBS': '3',
-                   'ORACLE_BUILD_JOBS': '5'}, ['5', '5', '3'])]
+    def test_fresh_ios_counts_without_oracle(self):
+        cases = [({}, ['4']),
+                 ({'CMAKE_BUILD_PARALLEL_LEVEL': '2'}, ['2']),
+                 ({'CMAKE_BUILD_PARALLEL_LEVEL': '2', 'IOS_BUILD_JOBS': '3'}, ['3'])]
         for script, _, mode, team in PROFILES[:3]:
             for values, expected in cases:
                 with self.subTest(mode=mode, team=team, values=values):
@@ -258,10 +265,11 @@ class BuildJobsTest(unittest.TestCase):
                         script, dict(values, DEVELOPMENT_TEAM=team), mode,
                         fresh=True, compile_result='success')
                     self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn('build-port-archive.py', [c[0] for c in commands])
                     builds = self.builds(commands)
                     self.assertEqual([a[a.index('--parallel') + 1] for a in builds], expected)
                     self.assertEqual([a[a.index('--target') + 1] for a in builds],
-                                     ['GenerateO2R', 'Spaghettify', 'Spaghettify'])
+                                     ['Spaghettify'])
 
     def test_oracle_both_builds_and_output_guards(self):
         for failure in ('', 'missing-executable', 'missing-archive'):
@@ -290,11 +298,11 @@ class BuildJobsTest(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(self.builds(commands), [])
         for mode in ('--device', '--simulator'):
-            for failure in ('clone', 'configure', 'pin', 'download', 'hash-stb_image.h'):
+            for failure in ('clone', 'port-archive', 'configure'):
                 with self.subTest(mode=mode, failure=failure):
                     result, commands, sentinel = self.run_entrypoint(
                         'build-ios.sh', {'CMAKE_BUILD_PARALLEL_LEVEL': '2'}, mode,
-                        fresh=failure != 'configure', failure=failure, stale_app=True)
+                        fresh=failure == 'clone', failure=failure, stale_app=True)
                     self.assertNotEqual(result.returncode, 0)
                     self.assertEqual(self.builds(commands), [])
                     self.assertTrue(sentinel)
