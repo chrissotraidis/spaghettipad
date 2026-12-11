@@ -95,11 +95,11 @@ ignored by Git and rejected by the repository's app and package audits.
 <a id="current-validation"></a>
 ## Current status
 
-SpaghettiPad 0.2.3 (build 11) is the current release. On a TV or monitor
-connected to an iPad, the game now comes up the right way up and fills the
-screen, and the TV no longer stays black when the game goes full screen. In
-November 2026 it was installed over the previous build on an iPad Pro, with
-saves kept, and played on a 1280×720 TV with a controller.
+SpaghettiPad 0.2.4 (build 12) is the current release. It adds cross-host module
+tooling and an opt-in iOS runtime host ([#29](https://github.com/chrissotraidis/spaghettipad/pull/29))
+while keeping the Mac PadMint build path unchanged. In November 2026, 0.2.3 was
+installed over the previous build on an iPad Pro, with saves kept, and played
+on a 1280×720 TV with a controller.
 
 Development builds have been signed, update-installed and played on a physical
 iPad and iPhone. On iPad, Files import, `mk64.o2r` loading, touch gameplay,
