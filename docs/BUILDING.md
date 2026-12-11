@@ -77,8 +77,8 @@ The defaults come from [`version.json`](../version.json):
 
 | Field | Value |
 |---|---|
-| App version | `0.2.3` |
-| Build number | `11` |
+| App version | `0.2.4` |
+| Build number | `12` |
 | Bundle identifier | `com.chrissotraidis.spaghettipad` |
 | Minimum OS | iOS/iPadOS 15.0 |
 
